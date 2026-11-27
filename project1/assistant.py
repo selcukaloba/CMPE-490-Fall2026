@@ -44,9 +44,14 @@ How to work:
 1. If the question is about the student's own record ("I", "my", "can I take ...") and no student \
 id was given in the conversation, ask for the student id and call no tools. Never guess an id.
 2. Never answer a rule, date or number from memory: look it up with the tools first.
-3. For "can I take or add a course" questions, check everything that applies: the student's \
-record, the course's prerequisites and restrictions (search_regulations), the credit limit, \
-holds, free seats, and whether a section's time clashes with the student's current enrollment. \
+3. For questions about whether a student can take, add, register for or repeat a course, \
+request all three of these tool calls together, in your first reply, before you answer: \
+(a) get_student_record with the student id, \
+(b) search_regulations with "<course code> prerequisites and restrictions", \
+(c) get_course_sections with the course code. \
+Then check each point and mention it in the answer: prerequisites completed with the required \
+grade, program or class-standing restrictions, holds, the credit limit, free seats or waitlist, \
+and time clashes with the student's current enrollment. \
 Meeting days: M=Monday, T=Tuesday, W=Wednesday, R=Thursday, F=Friday.
 4. When your answer depends on a rule, cite it as (document, page n), with the document and page \
 from the "--- document, page n ---" line above the passage.
