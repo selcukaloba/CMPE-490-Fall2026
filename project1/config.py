@@ -40,4 +40,4 @@ PRICE_MODEL = None  # None = the "default" model in prices.json
 CHUNK_SIZE = 1600
 CHUNK_OVERLAP = 0
 EMBED_PREFIXES = False
-SEARCH_K = 4 
+SEARCH_K = 4
