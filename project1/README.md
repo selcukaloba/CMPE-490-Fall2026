@@ -1,73 +1,93 @@
-# Harbor University registration assistant: starter repository
+# Harbor University registration assistant (CMPE 490, Project 1)
 
-This is the starting point for project 1. The task, the requirements and the grading are in the project brief, [PROJECT.md](PROJECT.md); this README covers setup and what's in the repository.
+**Demo video:** <https://youtu.be/FWF0G0LyjeA>
 
-Harbor University is fictional. All rules, students and courses in `data/` were made up for this project.
+An assistant that answers students' registration questions from Harbor University's
+regulations (three PDFs) and its student and course records, the way an academic advisor
+would. It runs fully locally: `llama3.2:3b` through Ollama for chat, `nomic-embed-text`
+for embeddings. It only reads data; it never registers anyone or changes a record.
 
-## Setup
+## How to run
 
-You need [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Ollama](https://ollama.com). uv installs the right Python version (3.12) and the pinned packages for you, so you don't need to install Python yourself.
-
-1. Install the Python packages. The versions are pinned, so everyone has the same environment.
-
-   ```bash
-   uv sync
-   ```
-
-   This creates a `.venv` folder in the repository. You don't need to activate it.
-
-2. Install Ollama, start it, and pull the two models:
-
-   ```bash
-   ollama pull llama3.2:3b
-   ollama pull nomic-embed-text
-   ```
-
-3. Check that everything is ready:
-
-   ```bash
-   uv run python check_setup.py
-   ```
-
-Run every script as `uv run python <script>.py`. It always uses this repository's `.venv`, even if another environment (such as Anaconda's `base`) is active. To add a package, use `uv add <package>`, so that it ends up in `uv.lock` and the graders get it too.
-
-Your assistant starts the MCP server itself, over stdio, so chat mode and batch mode each run with one command.
-
-## What's in the repository
-
-| Path | What it is |
-|---|---|
-| `PROJECT.md`, `PROJECT.pdf` | The project brief: task, requirements, tips, deliverables and grading. The PDF has the same text with drawn diagrams. |
-| `slides/project-01-intro.pdf` | The slides that introduce the project. The brief is the authority if the two ever differ. |
-| `config.py` | Model names and paths. Keep all model names here, so switching models is a one-line change. |
-| `assistant.py`, `index.py`, `mcp_server.py`, `chat.py`, `batch.py` | Empty stubs. Each docstring says what the file must do; the design is up to you. `assistant.py` holds the assistant and its tool loop, shared by chat and batch mode. You may add more modules. |
-| `score.py` | Scores `answers.jsonl` against `data/expected.csv` (see below). |
-| `check_setup.py` | Checks your environment. |
-| `prices.json` | Commercial model prices for the cost estimate in batch mode. |
-| `data/` | The regulation PDFs, records and practice questions. `data/README.md` describes every file. |
-
-## Scoring your answers
-
-After a batch run:
+You need [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com), with both models pulled:
 
 ```bash
-uv run python score.py answers.jsonl data/expected.csv --csv scores.csv
+ollama pull llama3.2:3b
+ollama pull nomic-embed-text
+uv sync
+uv run python check_setup.py
 ```
 
-For every question, `score.py` reports how many key facts appear in the answer, whether the expected sources were cited and whether the expected tools were used. An answer counts as correct when all its key facts are found.
+1. **Index the documents** (once; rebuilds `vectorstore.json` from scratch):
 
-The matching is automatic and simple, so it is sometimes wrong in both directions. Check the misses by hand before you report a number. The hidden questions are graded with the same matching code, plus a manual review of misses.
+   ```bash
+   uv run python index.py
+   ```
 
-`score.py` needs this shape in `answers.jsonl`: one JSON object per line with at least `question_id`, `answer`, `sources` (a list of `{"document": ..., "page": ...}`) and `tools_used` (a list of tool names). See the docstring in `batch.py`.
+2. **Chat mode**: a conversation with one student. Type `quit` to stop and see the session's tokens.
 
-## Page numbers
+   ```bash
+   uv run python chat.py
+   ```
 
-Page numbers in this project (pages counted from 1) match the "Page n of N" footer printed on each PDF page. Some PDF libraries count pages from 0; add 1 when you store page numbers.
+3. **Batch mode**: answers every question in a CSV file and writes `answers.jsonl`.
 
-## Rules worth repeating
+   ```bash
+   uv run python batch.py data/questions.csv
+   uv run python score.py answers.jsonl data/expected.csv --csv scores.csv
+   ```
 
-- Use the LangChain 1.x API. Legacy classes such as `LLMChain` or `RetrievalQA` are not accepted.
-- Build messages as lists of dicts and f-strings, not prompt templates.
-- Write the tool loop yourself: no `create_agent` or other ready-made agents.
-- Everything must run locally with Ollama.
-- The assistant only reads data. No tool may change a record.
+Both modes start the MCP server themselves over stdio: one command each, no second terminal.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `index.py` | Reads the PDFs with pypdf, makes one passage per page (pages are short), embeds them and saves an `InMemoryVectorStore` to `vectorstore.json`. Page numbers are the printed ones (pypdf index + 1). |
+| `embeddings.py` | The embedding model, shared by `index.py` and `mcp_server.py` so both always use the same settings. |
+| `mcp_server.py` | FastMCP server with the three read-only tools. Loads the vector store and the JSON records once at start-up; tools return plain text and a clear message for unknown ids or course codes. |
+| `assistant.py` | The system prompt, the MCP client (one session for the whole run) and my own tool loop. Shared by chat and batch mode. Run it directly to see every message of one question. |
+| `chat.py` | Terminal chat: memory of earlier turns, a progress line before each tool call, streamed replies (bonus), token totals on quit. |
+| `batch.py` | Answers a CSV file; each answer is a Pydantic `AnswerRecord`; prints total tokens and the cost at the prices in `prices.json`. |
+| `try_search.py`, `test_tools.py` | Helpers I used to test retrieval and the MCP tools on their own. |
+| `answers.jsonl` | The batch answers to the 20 practice questions. |
+
+## Design notes
+
+- **Tool loop** (`Assistant.ask`): call the model with the tools bound; add its reply to the
+  messages; if it has tool calls, run every one of them through the MCP client
+  (`await tool.ainvoke(call)`, so each result is linked to its call id), add the results and call
+  the model again; a reply without tool calls is the answer. After `MAX_ROUNDS` model calls the
+  loop stops and says so. Tokens are summed over all model calls of a question.
+- **Passages**: first 800-character chunks; the calendar table and its explanation then fell into
+  different chunks and the date was missed. One passage per page fixed that (pages are at most
+  ~1,450 characters). `SEARCH_K = 4` passages per search.
+- **Sources**: every passage starts with `--- <file>, page <n> ---`; the model cites from that line
+  and batch mode collects `sources` from it.
+- **Chat memory** keeps only the questions and final answers, not the tool results, so the
+  8,192-token context fills more slowly. The trade-off: a follow-up cannot see raw data from
+  earlier tool calls unless the answer mentioned it.
+
+## System prompt
+
+```text
+You are the registration assistant of Harbor University. You answer students' registration questions the way an academic advisor would, using only the university's documents and records, which you reach through your tools.
+
+Today is 11 January 2027. "This term" means Spring 2027, which has not started yet. Fall 2026 grades are final. Courses in the student's current enrollment are in progress: they are not completed and have no grade yet.
+
+Tools:
+- search_regulations: rules, deadlines, dates, fees, refunds, credit limits, grading, repeating courses, prerequisites and course restrictions. Prerequisites are in the course catalogue.
+- get_student_record: one student's record (completed courses with grades, current enrollment with meeting times, credits, GPA, holds). Needs the student's id, like S-1001.
+- get_course_sections: the sections of one course this term (days, times, seats, waitlist).
+
+How to work:
+1. If the question is about the student's own record ("I", "my", "can I take ...") and no student id was given in the conversation, ask for the student id and call no tools. Never guess an id.
+2. Never answer a rule, date or number from memory: look it up with the tools first.
+3. For questions about whether a student can take, add, register for or repeat a course, request all three of these tool calls together, in your first reply, before you answer: (a) get_student_record with the student id, (b) search_regulations with "<course code> prerequisites and restrictions", (c) get_course_sections with the course code. Meeting days: M=Monday, T=Tuesday, W=Wednesday, R=Thursday, F=Friday.
+4. For yes/no questions about a student, first write one line per check, each with the exact fact from the tool results and the result, like "Prerequisite ABC100 with C or better: the record shows C- in ABC100, so this check fails." Check what applies: prerequisites completed with the required grade, program and class-standing restrictions, holds, the credit limit, free seats or waitlist, and time clashes with the current enrollment. Letter grades from highest to lowest: A, A-, B+, B, B-, C+, C, C-, D+, D, F. Then give the answer: "No" if any check fails, "Yes" only if every check passes.
+5. Use only facts that appear in the tool results. Never invent a rule, date, number, quote or page. If no tool result states the answer, say: "The documents and records do not contain this information." and nothing else about it.
+6. Cite a rule with the file name and page from the line above its passage, like (registration-handbook.pdf, page 3). Cite the passage that states the fact you use. Facts from get_student_record and get_course_sections need no page citation.
+7. You only read data: you cannot register a student or change a record.
+
+Answer in plain sentences, with the reasons and their sources.
+```
