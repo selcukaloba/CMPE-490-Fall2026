@@ -1,6 +1,6 @@
 # LLM-Powered Log Analysis Assistant
 
-CMPE 490 final project, Option A. Selçuk Aloba, 20221701075.
+CMPE 490 final project, Option A. Selçuk Aloba.
 
 Ask questions about a Linux authentication log in plain English. The assistant gets exact facts through tools
 (SQL behind fixed functions) and explains attacks with the MITRE ATT&CK knowledge base (RAG). The same system runs on
@@ -69,6 +69,26 @@ two extra wordings, used only for the robustness test.
 | latency | model, tool and retrieval time, without waiting for API limits; models are loaded beforehand |
 | cost | tokens x list price (local models: price of the same model at an API provider, as an estimate) |
 
+## Results
+
+Run on 27 December 2026 on a laptop without a dedicated GPU (16 GB RAM). 60 questions per system.
+
+| | Baseline, 3B | Baseline, Gemini | Tools, 3B | Tools, Gemini |
+|---|---|---|---|---|
+| Accuracy | 36.7% | 46.7% | 61.7% | 93.3% |
+| 95% confidence interval | 25.6-49.3% | 34.6-59.1% | 49.0-72.9% | 84.1-97.4% |
+| Hallucination rate | 8.3% | 8.3% | 6.7% | 1.7% |
+| Faithfulness (24 questions) | 45.8% | 91.7% | 66.7% | 95.8% |
+| Correct in all three wordings (18 questions) | - | - | 61.1% | 100% |
+| Average / P95 latency | 53.0 / 61.9 s | 0.9 / 1.0 s | 10.9 / 23.9 s | 2.0 / 3.5 s |
+| Estimated cost per 1,000 queries | $0.07 | $1.50 | $0.06 | $1.55 |
+
+ATT&CK search (30 queries): MRR 0.53 with keywords, 0.80 with embeddings, 0.76 hybrid.
+
+The models were `llama3.2:3b` (with the template in `Modelfile`) and `gemini-3.5-flash-lite`. The judge was
+`gemini-3.6-flash`, because the default `gemini-3.8-flash` was overloaded that day; set the environment variable
+`JUDGE_MODEL` to choose it. The judge agreed with a human on 19 of 20 sampled answers. All tables: `results/results.md`.
+
 **Scoring corrections after the test run.** The system, prompts and questions were not changed after the test started.
 Reading the recorded answers showed errors in the scoring code, which were fixed for all systems alike: a correct time
 written as `2026-12-20T02:10:54` had been marked wrong, a wrong count had been marked right because the correct number
@@ -87,6 +107,8 @@ inside their own arguments had not been counted as malformed.
 
 ## Limitations
 
+- The baseline prompt contains ATT&CK descriptions but not the mitigation lists. This gave the tool systems an advantage
+  on one question (`kno09`).
 - Hybrid search was chosen before the retrieval test. In that test embedding search alone was slightly better.
 - A medium-sized (~8B) local model was planned but left out: it is not practical on a laptop without a dedicated GPU.
 - The log is synthetic and cleaner than a real one. It covers SSH, sudo, account and cron events of one server.
