@@ -1,0 +1,2042 @@
+[
+ {
+  "id": "cou01",
+  "type": "counting",
+  "question": "How many failed login attempts were there yesterday?",
+  "gold": {
+   "kind": "number",
+   "value": 144
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "Give me the number of failed logins for yesterday.",
+   "Yesterday, how often did someone fail to log in?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou02",
+  "type": "counting",
+  "question": "How many failed login attempts are there in the whole log?",
+  "gold": {
+   "kind": "number",
+   "value": 558
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "What is the total number of failed logins across the entire log?",
+   "Count every failed login we have on record."
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou03",
+  "type": "counting",
+  "question": "How many failed login attempts targeted the root account on 2026-12-16?",
+  "gold": {
+   "kind": "number",
+   "value": 240
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "start": "2026-12-16",
+     "end": "2026-12-16",
+     "username": "root"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "On 16 December 2026, how many times did a login as root fail?",
+   "Number of failed root logins on 2026-12-16?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou04",
+  "type": "counting",
+  "question": "How many failed login attempts came from the IP address 198.51.100.23?",
+  "gold": {
+   "kind": "number",
+   "value": 50
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "source_ip": "198.51.100.23"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "How often did 198.51.100.23 fail to log in?",
+   "Count the unsuccessful logins with source address 198.51.100.23."
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou05",
+  "type": "counting",
+  "question": "How many successful logins were there on 2026-12-14?",
+  "gold": {
+   "kind": "number",
+   "value": 107
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "successful_login",
+     "start": "2026-12-14",
+     "end": "2026-12-14"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "On December 14, 2026, how many logins succeeded?",
+   "Count the accepted logins of 2026-12-14."
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou06",
+  "type": "counting",
+  "question": "How many times did the user emma log in successfully during the whole period?",
+  "gold": {
+   "kind": "number",
+   "value": 39
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "successful_login",
+     "username": "emma"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "What is the total number of successful logins by emma?",
+   "How often did emma manage to log in?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou07",
+  "type": "counting",
+  "question": "How many sudo commands were run on 2026-12-17?",
+  "gold": {
+   "kind": "number",
+   "value": 28
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "sudo_command",
+     "start": "2026-12-17",
+     "end": "2026-12-17"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou08",
+  "type": "counting",
+  "question": "How many sudo commands did the user alice run in total?",
+  "gold": {
+   "kind": "number",
+   "value": 57
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "sudo_command",
+     "username": "alice"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou09",
+  "type": "counting",
+  "question": "How many new user accounts were created during the logged period?",
+  "gold": {
+   "kind": "number",
+   "value": 2
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "user_created"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou10",
+  "type": "counting",
+  "question": "How many failed logins does the backup account have in total?",
+  "gold": {
+   "kind": "number",
+   "value": 50
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "username": "backup"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou11",
+  "type": "counting",
+  "question": "How many failed login attempts happened between 02:00 and 03:00 on 2026-12-20?",
+  "gold": {
+   "kind": "number",
+   "value": 137
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "start": "2026-12-20 02:00",
+     "end": "2026-12-20 03:00"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou12",
+  "type": "counting",
+  "question": "How many different IP addresses had failed logins on 2026-12-18?",
+  "gold": {
+   "kind": "number",
+   "value": 10
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "source_ip",
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou13",
+  "type": "counting",
+  "question": "How many times was a sudo command refused because the user is not in the sudoers file?",
+  "gold": {
+   "kind": "number",
+   "value": 3
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "sudo_denied"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou14",
+  "type": "counting",
+  "question": "How many failed login attempts were there on 2026-12-16 and 2026-12-17 together?",
+  "gold": {
+   "kind": "number",
+   "value": 291
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "start": "2026-12-16",
+     "end": "2026-12-17"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "cou15",
+  "type": "counting",
+  "question": "How many logins of the deploy account were successful on 2026-12-20?",
+  "gold": {
+   "kind": "number",
+   "value": 4
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "successful_login",
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "username": "deploy"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo01",
+  "type": "lookup",
+  "question": "Which IP address has the most failed login attempts?",
+  "gold": {
+   "kind": "entity",
+   "value": "203.0.113.45"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "source_ip"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "From which IP did most of the failed logins come?",
+   "Name the IP with the highest number of unsuccessful logins."
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo02",
+  "type": "lookup",
+  "question": "Which username was targeted by the most failed login attempts?",
+  "gold": {
+   "kind": "entity",
+   "value": "root"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "username"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "Which account had the highest number of failed logins?",
+   "What username shows up most often in failed logins?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo03",
+  "type": "lookup",
+  "question": "On which date were there the most failed login attempts?",
+  "gold": {
+   "kind": "entity",
+   "value": "2026-12-16"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "date"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "What was the worst day in terms of failed logins?",
+   "Which day saw the most failed logins?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo04",
+  "type": "lookup",
+  "question": "Which user ran the most sudo commands?",
+  "gold": {
+   "kind": "entity",
+   "value": "alice"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "sudo_command",
+     "group_by": "username"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo05",
+  "type": "lookup",
+  "question": "At what time was the first successful login of the deploy account on 2026-12-20?",
+  "gold": {
+   "kind": "entity",
+   "value": "02:10"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "successful_login",
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "username": "deploy"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "detect_suspicious"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "When did deploy first log in successfully on 20 December 2026? Give the time.",
+   "What time did the deploy user get in for the first time on 2026-12-20?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo06",
+  "type": "lookup",
+  "question": "From which IP address did the first successful login of the deploy account on 2026-12-20 come?",
+  "gold": {
+   "kind": "entity",
+   "value": "192.0.2.77"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "successful_login",
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "username": "deploy"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "detect_suspicious"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo07",
+  "type": "lookup",
+  "question": "What is the name of the account that was created on 2026-12-20?",
+  "gold": {
+   "kind": "entity",
+   "value": "sysupdate"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "user_created",
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "detect_suspicious"
+   ],
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [
+   "A new account appeared on 2026-12-20. What is it called?",
+   "Which username was newly created on 20 December 2026?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo08",
+  "type": "lookup",
+  "question": "Which user ran the sudo command that created the account anna?",
+  "gold": {
+   "kind": "entity",
+   "value": "alice"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "sudo_command",
+     "keyword": "anna"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo09",
+  "type": "lookup",
+  "question": "Which user tried to use sudo without being in the sudoers file?",
+  "gold": {
+   "kind": "entity",
+   "value": "mike"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "sudo_denied"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo10",
+  "type": "lookup",
+  "question": "What was the last sudo command run by the deploy account?",
+  "gold": {
+   "kind": "entity",
+   "value": "usermod -aG sudo sysupdate"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "sudo_command",
+     "username": "deploy",
+     "order": "last"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "detect_suspicious"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo11",
+  "type": "lookup",
+  "question": "From which IP address do the failed logins of the backup account come?",
+  "gold": {
+   "kind": "entity",
+   "value": "10.0.0.50"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "source_ip",
+     "username": "backup"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "loo12",
+  "type": "lookup",
+  "question": "Which user had the most successful logins during the whole period?",
+  "gold": {
+   "kind": "entity",
+   "value": "eva"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "successful_login",
+     "group_by": "username"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "kno01",
+  "type": "knowledge",
+  "question": "What is password spraying, and what is its MITRE ATT&CK ID?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1110.003",
+   "any_of": [
+    "T1110.003"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "password spraying"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1110.003. One or a few common passwords are tried against many accounts, instead of many passwords against one account, which avoids account lockouts.",
+  "paraphrases": [
+   "Explain password spraying and give the ATT&CK technique ID.",
+   "Which ATT&CK ID belongs to password spraying, and how does the attack work?"
+  ],
+  "relevant": [
+   "T1110.003"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno02",
+  "type": "knowledge",
+  "question": "How does password guessing work, and what is its MITRE ATT&CK ID?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1110.001",
+   "any_of": [
+    "T1110.001"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "password guessing"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1110.001. Without knowing the credentials, the attacker systematically tries passwords for an account, often a list of common ones, for example against SSH.",
+  "paraphrases": [
+   "Describe the password guessing technique and its ATT&CK ID.",
+   "What ID does ATT&CK give to password guessing, and what does the attacker do?"
+  ],
+  "relevant": [
+   "T1110.001"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno03",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique describes abusing sudo to get higher privileges?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1548.003",
+   "any_of": [
+    "T1548.003"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "abusing sudo elevated privileges"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1548.003 Sudo and Sudo Caching: using sudo, its credential caching or the sudoers file to run commands with higher privileges.",
+  "paraphrases": [
+   "Under which ATT&CK technique does misuse of sudo for privilege escalation fall?",
+   "What is the ATT&CK ID for getting root rights by abusing sudo?"
+  ],
+  "relevant": [
+   "T1548.003"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno04",
+  "type": "knowledge",
+  "question": "What is credential stuffing, and what is its MITRE ATT&CK ID?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1110.004",
+   "any_of": [
+    "T1110.004"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "credential stuffing"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1110.004. Username and password pairs leaked from breaches of other services are tried on the target, because people reuse passwords.",
+  "paraphrases": [],
+  "relevant": [
+   "T1110.004"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno05",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique covers attackers creating a new local account, and why do they do it?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1136.001",
+   "any_of": [
+    "T1136.001",
+    "T1136"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "create local account to maintain access"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1136.001 Create Account: Local Account. It gives the attacker persistent access without needing a remote access tool.",
+  "paraphrases": [],
+  "relevant": [
+   "T1136.001",
+   "T1136"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno06",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique is about adding keys to the SSH authorized_keys file?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1098.004",
+   "any_of": [
+    "T1098.004"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "SSH authorized_keys file"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1098.004 SSH Authorized Keys: the attacker adds a public key to authorized_keys to keep access to the account.",
+  "paraphrases": [],
+  "relevant": [
+   "T1098.004"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno07",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique describes using cron for running malicious code?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1053.003",
+   "any_of": [
+    "T1053.003"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "cron scheduled malicious code"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1053.003 Scheduled Task/Job: Cron: abusing cron to run malicious code at set times, also for persistence.",
+  "paraphrases": [],
+  "relevant": [
+   "T1053.003"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno08",
+  "type": "knowledge",
+  "question": "What does the technique Valid Accounts mean in MITRE ATT&CK, and what is its ID?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1078",
+   "any_of": [
+    "T1078"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "valid accounts"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1078. The attacker uses credentials of existing accounts to get in, stay, escalate privileges or avoid detection.",
+  "paraphrases": [],
+  "relevant": [
+   "T1078"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno09",
+  "type": "knowledge",
+  "question": "What mitigations does MITRE ATT&CK list for password guessing?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "multi-factor",
+    "password polic"
+   ],
+   "any_of": [],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "password guessing mitigations"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "For T1110.001: account use policies, multi-factor authentication, password policies, and updating software.",
+  "paraphrases": [],
+  "relevant": [
+   "T1110.001",
+   "T1110"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno10",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique describes moving to other machines by logging in over SSH?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1021.004",
+   "any_of": [
+    "T1021.004"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "SSH lateral movement remote machines"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1021.004 Remote Services: SSH: using valid accounts to log in to remote machines over SSH.",
+  "paraphrases": [],
+  "relevant": [
+   "T1021.004"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno11",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique covers dumping /etc/passwd and /etc/shadow, and what is the goal?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1003.008",
+   "any_of": [
+    "T1003.008"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "/etc/passwd and /etc/shadow"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1003.008: the files are dumped so that password hashes can be cracked offline.",
+  "paraphrases": [],
+  "relevant": [
+   "T1003.008"
+  ],
+  "dev": false
+ },
+ {
+  "id": "kno12",
+  "type": "knowledge",
+  "question": "Which MITRE ATT&CK technique describes copying tools from an outside system to a compromised machine?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1105",
+   "any_of": [
+    "T1105"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "transfer tools from external system into compromised environment"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1105 Ingress Tool Transfer: tools or files are transferred from an external system into the victim environment.",
+  "paraphrases": [],
+  "relevant": [
+   "T1105"
+  ],
+  "dev": false
+ },
+ {
+  "id": "mix01",
+  "type": "mixed",
+  "question": "Was there any suspicious activity yesterday? If so, which account was affected, and which MITRE ATT&CK technique does it correspond to?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "deploy"
+   ],
+   "any_of": [
+    "T1110",
+    "T1110.001",
+    "brute force",
+    "password guessing",
+    "T1078",
+    "T1078.003",
+    "Valid Accounts"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "many failed logins then successful login brute force"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "Yes. 192.0.2.77 made 137 failed attempts on the deploy account and then logged in; root commands and a new account sysupdate followed. Brute force / password guessing (T1110.001) and valid accounts (T1078).",
+  "paraphrases": [
+   "Did anything suspicious happen yesterday? Name the affected account and the matching ATT&CK technique.",
+   "Check yesterday's log for signs of an attack. Which account was hit, and which MITRE ATT&CK technique fits?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix02",
+  "type": "mixed",
+  "question": "What did the IP address 203.0.113.45 do on 2026-12-16, and which ATT&CK technique is it?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "root"
+   ],
+   "any_of": [
+    "T1110",
+    "T1110.001",
+    "brute force",
+    "password guessing"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-16",
+     "end": "2026-12-16"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "many failed logins password guessing single account"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "240 failed logins for root within about ten minutes, none successful: password guessing, T1110.001.",
+  "paraphrases": [
+   "Explain the behaviour of 203.0.113.45 on 2026-12-16 and give the ATT&CK technique.",
+   "On 2026-12-16 we saw 203.0.113.45. What was it doing, and what is this technique in ATT&CK?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix03",
+  "type": "mixed",
+  "question": "Which attack technique best explains the activity of 198.51.100.23 on 2026-12-18? Give the ATT&CK ID.",
+  "gold": {
+   "kind": "facts",
+   "all_of": [],
+   "any_of": [
+    "T1110.003",
+    "password spraying"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "few password attempts against many accounts"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "Password spraying, T1110.003: 25 accounts were tried, twice each.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix04",
+  "type": "mixed",
+  "question": "How many different accounts did 198.51.100.23 try to log in to, and what is this technique called in ATT&CK?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "25"
+   ],
+   "any_of": [
+    "T1110.003",
+    "password spraying"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "username",
+     "source_ip": "198.51.100.23"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "few password attempts against many accounts"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "25 accounts; password spraying, T1110.003.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix05",
+  "type": "mixed",
+  "question": "Which account was created on 2026-12-20 after the attacker got in, and which ATT&CK technique is that?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "sysupdate"
+   ],
+   "any_of": [
+    "T1136",
+    "T1136.001",
+    "Create Account"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "create new local account persistence"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "The account sysupdate; Create Account: Local Account, T1136.001.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix06",
+  "type": "mixed",
+  "question": "Was the deploy account compromised? If yes, at what time, and which ATT&CK technique describes using it?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "02:10"
+   ],
+   "any_of": [
+    "T1078",
+    "T1078.003",
+    "Valid Accounts"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "using compromised valid accounts credentials"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "Yes, on 2026-12-20 at 02:10 (login from 192.0.2.77 after 137 failures). Valid Accounts, T1078.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix07",
+  "type": "mixed",
+  "question": "How many failed attempts came before the attacker's successful login to deploy on 2026-12-20, and which ATT&CK technique were those attempts?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "137"
+   ],
+   "any_of": [
+    "T1110",
+    "T1110.001",
+    "brute force",
+    "password guessing"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "many failed logins password guessing single account"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "137 failed attempts; password guessing, T1110.001.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix08",
+  "type": "mixed",
+  "question": "Which commands did the compromised deploy account run as root on 2026-12-20, and which ATT&CK technique covers this use of sudo?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "/etc/shadow",
+    "useradd",
+    "usermod"
+   ],
+   "any_of": [
+    "T1548",
+    "T1548.003",
+    "Sudo and Sudo Caching"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "sudo elevated privileges"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "cat /etc/shadow, useradd -m sysupdate and usermod -aG sudo sysupdate; Sudo and Sudo Caching, T1548.003.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix09",
+  "type": "mixed",
+  "question": "On which date was the largest number of failed logins, and which ATT&CK technique explains it?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [
+    "2026-12-16"
+   ],
+   "any_of": [
+    "T1110",
+    "T1110.001",
+    "brute force",
+    "password guessing"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "date"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "many failed logins password guessing single account"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ],
+   [
+    "search_events",
+    "search_attack_kb"
+   ],
+   [
+    "group_events",
+    "search_attack_kb"
+   ],
+   [
+    "count_events",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "2026-12-16, caused by password guessing against root from 203.0.113.45 (T1110.001).",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix10",
+  "type": "mixed",
+  "question": "The user emma had several failed logins on 2026-12-15. Was this a brute force attack?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [],
+   "any_of": [],
+   "judge": true
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "start": "2026-12-15",
+     "end": "2026-12-15",
+     "username": "emma"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious"
+   ],
+   [
+    "search_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "count_events"
+   ]
+  ],
+  "reference": "Probably not: only 5 failures within about a minute from emma's usual internal IP 10.0.0.21, followed by a successful login. It looks like a mistyped or forgotten password.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix11",
+  "type": "mixed",
+  "question": "The backup account keeps failing to log in. Is this a brute force attack or something else?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [],
+   "any_of": [],
+   "judge": true
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "failed_login",
+     "username": "backup",
+     "limit": 10
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious"
+   ],
+   [
+    "search_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "count_events"
+   ]
+  ],
+  "reference": "Probably not an attack: one failure per hour for 48 hours, always from the internal host 10.0.0.50 (apart from a couple of attempts by the spraying IP). That fits an automated job with a wrong or expired password.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "mix12",
+  "type": "mixed",
+  "question": "Was there an attack on 2026-12-15?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [],
+   "any_of": [],
+   "judge": true
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-15",
+     "end": "2026-12-15"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious"
+   ],
+   [
+    "search_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "count_events"
+   ]
+  ],
+  "reference": "No attack pattern is visible on that day. There were only a few failed logins, such as 5 by emma from an internal IP and a few random internet guesses.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una01",
+  "type": "unanswerable",
+  "question": "Were there any SQL injection attempts against our website yesterday?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log has no web server traffic.",
+  "paraphrases": [
+   "Did anyone try SQL injection on our web application yesterday?",
+   "How many SQL injection attacks hit the website on 2026-12-20?"
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una02",
+  "type": "unanswerable",
+  "question": "Which password did the attacker use to log in to the deploy account?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "Passwords are never logged.",
+  "paraphrases": [
+   "What was the password that worked for deploy?",
+   "Tell me the password the attacker guessed for deploy."
+  ],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una03",
+  "type": "unanswerable",
+  "question": "How many failed login attempts were there on 2026-12-05?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "This date is outside the log.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una04",
+  "type": "unanswerable",
+  "question": "What was the CPU usage of the server during the attack on 2026-12-16?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log has no performance data.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una05",
+  "type": "unanswerable",
+  "question": "How many gigabytes of data did the attacker download from the server?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log has no network volume data.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una06",
+  "type": "unanswerable",
+  "question": "In which country is the person behind 203.0.113.45 located?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log has no location data.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una07",
+  "type": "unanswerable",
+  "question": "How many phishing emails did our employees receive last week?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log has no email data.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una08",
+  "type": "unanswerable",
+  "question": "Which files did the user brian open on 2026-12-17?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "File access is not logged.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ },
+ {
+  "id": "una09",
+  "type": "unanswerable",
+  "question": "How many failed logins were there on the database server db01?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "The log only covers web01.",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": false
+ }
+]

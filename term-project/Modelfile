@@ -1,0 +1,43 @@
+# Llama 3.2 3B with one change: the tool list stands in the system message.
+# The default Ollama template shows the tools only while the last message is a user question. After the first
+# tool result the model no longer sees them, so it cannot call a second tool. Meta's own template offers the
+# system message as an alternative place for them (tools_in_user_message = false). The weights are unchanged.
+#   ollama create llama3.2-3b-tools -f Modelfile
+FROM llama3.2:3b
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+{{ if .System }}{{ .System }}
+{{- end }}
+{{- if .Tools }}
+
+You have access to the following functions. To call a function, respond only with JSON for a function call.
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}. Do not use variables.
+When the function results already contain what you need, answer the question in plain text instead.
+
+{{ range .Tools }}
+{{- . }}
+
+{{ end }}
+{{- end }}<|eot_id|>
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ if .ToolCalls }}
+{{- range .ToolCalls }}{"name": "{{ .Function.Name }}", "parameters": {{ .Function.Arguments }}}{{ end }}
+{{- else }}{{ .Content }}
+{{- end }}{{ if not $last }}<|eot_id|>{{ end }}
+{{- else if eq .Role "tool" }}<|start_header_id|>ipython<|end_header_id|>
+
+{{ .Content }}<|eot_id|>
+{{- end }}
+{{- if and $last (ne .Role "assistant") }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- end }}"""
+PARAMETER stop "<|start_header_id|>"
+PARAMETER stop "<|end_header_id|>"
+PARAMETER stop "<|eot_id|>"

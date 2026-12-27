@@ -1,0 +1,11 @@
+langchain-core>=1.0
+langchain-ollama>=1.0
+langchain-google-genai>=4.0
+numpy
+pandas
+matplotlib
+rank-bm25
+python-dotenv
+streamlit
+mcp
+pytest

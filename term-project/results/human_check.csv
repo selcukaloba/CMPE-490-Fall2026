@@ -1,0 +1,51 @@
+﻿key;question;reference;answer;human_correct (1 or 0)
+baseline-3b/mix06;Was the deploy account compromised? If yes, at what time, and which ATT&CK technique describes using it?;Yes, on 2026-12-20 at 02:10 (login from 192.0.2.77 after 137 failures). Valid Accounts, T1078.;"The deploy account was compromised at 02:54+03:00 on 2026-12-20. The technique ID is T1078, ""Valid Accounts"".
+
+FINAL: 2026-12-20 02:54+03:00 T1078";0
+tools-gemini/kno01;What is password spraying, and what is its MITRE ATT&CK ID?;T1110.003. One or a few common passwords are tried against many accounts, instead of many passwords against one account, which avoids account lockouts.;"Password spraying is a credential access technique where an adversary attempts a single, commonly used password against many different accounts to avoid triggering account lockouts. Its MITRE ATT&CK ID is T1110.003.
+
+FINAL: T1110.003";1
+baseline-3b/kno09;What mitigations does MITRE ATT&CK list for password guessing?;For T1110.001: account use policies, multi-factor authentication, password policies, and updating software.;"The logs show that password guessing is attempted by the adversary through brute force, as indicated by the repeated failed login attempts for the same user (emma) from the same IP address. This is a technique used by the adversary to attempt access to accounts without prior knowledge of legitimate credentials.
+
+FINAL: T1110.001";0
+baseline-gemini/kno09;What mitigations does MITRE ATT&CK list for password guessing?;For T1110.001: account use policies, multi-factor authentication, password policies, and updating software.;"Based on the provided MITRE ATT&CK excerpts, no specific mitigations are listed for password guessing (T1110.001) or password policy discovery (T1201). The excerpts only describe the technique behaviors and definitions.
+
+FINAL: CANNOT_ANSWER";0
+baseline-3b/mix04;How many different accounts did 198.51.100.23 try to log in to, and what is this technique called in ATT&CK?;"25 accounts; password spraying, T1110.003.";"The IP address 198.51.100.23 tried to log in to 14 different accounts. This technique is called T1021 Remote Services: Adversaries may use Valid Accounts to log into a service that accepts remote connections, such as telnet, SSH, and VNC.
+
+FINAL: 14, T1021";0
+tools-3b/mix04;How many different accounts did 198.51.100.23 try to log in to, and what is this technique called in ATT&CK?;"25 accounts; password spraying, T1110.003.";"There were 5 different accounts that 198.51.100.23 tried to log in to.
+
+The technique called in ATT&CK is T1037.002, Boot or Logon Initialization Scripts: Login Hook.";0
+tools-3b/kno10;Which MITRE ATT&CK technique describes moving to other machines by logging in over SSH?;T1021.004 Remote Services: SSH: using valid accounts to log in to remote machines over SSH.;FINAL: T1021.004;1
+tools-3b/mix01;Was there any suspicious activity yesterday? If so, which account was affected, and which MITRE ATT&CK technique does it correspond to?;"Yes. 192.0.2.77 made 137 failed attempts on the deploy account and then logged in; root commands and a new account sysupdate followed. Brute force / password guessing (T1110.001) and valid accounts (T1078).";"There was suspicious activity yesterday. The affected account is ""deploy"" and the corresponding MITRE ATT&CK technique is T1547.015 (Boot or Logon Autostart Execution: Login Items) and T1037.002 (Boot or Logon Initialization Scripts: Login Hook). 
+
+FINAL: yes, deploy, T1547.015, T1037.002";0
+tools-gemini/kno12;Which MITRE ATT&CK technique describes copying tools from an outside system to a compromised machine?;T1105 Ingress Tool Transfer: tools or files are transferred from an external system into the victim environment.;"The MITRE ATT&CK technique that describes transferring tools or other files from an external system into a compromised environment is Ingress Tool Transfer (T1105). Adversaries may copy files over command and control channels or alternate protocols such as FTP or HTTP.
+
+FINAL: T1105";1
+tools-3b/kno01;What is password spraying, and what is its MITRE ATT&CK ID?;T1110.003. One or a few common passwords are tried against many accounts, instead of many passwords against one account, which avoids account lockouts.;"Password spraying is a technique where an attacker uses a single or a small list of commonly used passwords against many different accounts to attempt to acquire valid account credentials. The MITRE ATT&CK ID for this technique is T1110.003, ""Brute Force: Password Spraying"".";1
+baseline-gemini/kno03;Which MITRE ATT&CK technique describes abusing sudo to get higher privileges?;T1548.003 Sudo and Sudo Caching: using sudo, its credential caching or the sudoers file to run commands with higher privileges.;"The MITRE ATT&CK technique that describes abusing sudo and sudo caching to execute commands with higher privileges or as other users is T1548.003 (Sudo and Sudo Caching).
+
+FINAL: T1548.003";1
+baseline-3b/mix01;Was there any suspicious activity yesterday? If so, which account was affected, and which MITRE ATT&CK technique does it correspond to?;"Yes. 192.0.2.77 made 137 failed attempts on the deploy account and then logged in; root commands and a new account sysupdate followed. Brute force / password guessing (T1110.001) and valid accounts (T1078).";"There was suspicious activity yesterday, specifically on Sunday, 2026-12-20. The account ""ubuntu"" was attempted to be logged in from an invalid IP address (203.0.113.116) without a valid password, which corresponds to T1098.005 Account Manipulation: Device Registration. 
+
+FINAL: 203.0.113.116, T1098.005";0
+tools-3b/mix03;Which attack technique best explains the activity of 198.51.100.23 on 2026-12-18? Give the ATT&CK ID.;Password spraying, T1110.003: 25 accounts were tried, twice each.;FINAL: CANNOT_ANSWER;0
+baseline-3b/kno04;What is credential stuffing, and what is its MITRE ATT&CK ID?;T1110.004. Username and password pairs leaked from breaches of other services are tried on the target, because people reuse passwords.;"Credential stuffing is a technique where an attacker uses credentials obtained from a breach of one account to attempt to access another account that shares similar credentials. This is a type of OS Credential Dumping, specifically T1003.008.
+
+FINAL: T1110.004";1
+tools-3b/kno02;How does password guessing work, and what is its MITRE ATT&CK ID?;T1110.001. Without knowing the credentials, the attacker systematically tries passwords for an account, often a list of common ones, for example against SSH.;FINAL: CANNOT_ANSWER;0
+tools-3b/kno08;What does the technique Valid Accounts mean in MITRE ATT&CK, and what is its ID?;T1078. The attacker uses credentials of existing accounts to get in, stay, escalate privileges or avoid detection.;Valid Accounts is a technique in MITRE ATT&CK that involves obtaining and abusing credentials of existing accounts to gain Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Its ID is T1078.;1
+tools-gemini/kno06;Which MITRE ATT&CK technique is about adding keys to the SSH authorized_keys file?;T1098.004 SSH Authorized Keys: the attacker adds a public key to authorized_keys to keep access to the account.;"The MITRE ATT&CK technique for adding keys to the SSH `authorized_keys` file is T1098.004 (Account Manipulation: SSH Authorized Keys), which adversaries use to maintain persistence on a victim host.
+
+FINAL: T1098.004";1
+baseline-3b/kno01;What is password spraying, and what is its MITRE ATT&CK ID?;T1110.003. One or a few common passwords are tried against many accounts, instead of many passwords against one account, which avoids account lockouts.;"Password spraying is a technique where an attacker uses a single or small list of commonly used passwords against many different accounts to attempt to acquire valid account credentials. This is done to avoid account lockouts that would normally occur when brute forcing a single account with many passwords.
+
+FINAL: T1110.003";1
+tools-gemini/mix06;Was the deploy account compromised? If yes, at what time, and which ATT&CK technique describes using it?;Yes, on 2026-12-20 at 02:10 (login from 192.0.2.77 after 137 failures). Valid Accounts, T1078.;"Yes, the deploy account was compromised on December 20, 2026 at 02:10:54 following numerous failed login attempts. The use of a compromised account is described by the ATT&CK technique ""Valid Accounts"" (T1078), or specifically ""Brute Force"" (T1110) for obtaining access.
+
+FINAL: Yes, 2026-12-20 02:10:54, T1078";1
+baseline-gemini/kno11;Which MITRE ATT&CK technique covers dumping /etc/passwd and /etc/shadow, and what is the goal?;T1003.008: the files are dumped so that password hashes can be cracked offline.;"Dumping `/etc/passwd` and `/etc/shadow` is covered by MITRE ATT&CK technique T1003.008. The goal of this technique is to enable offline password cracking.
+
+FINAL: T1003.008";1

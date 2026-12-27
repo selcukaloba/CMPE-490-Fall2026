@@ -1,0 +1,296 @@
+[
+ {
+  "id": "dev01",
+  "type": "counting",
+  "question": "How many failed logins were there on 2026-12-18?",
+  "gold": {
+   "kind": "number",
+   "value": 83
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "failed_login",
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev02",
+  "type": "counting",
+  "question": "How many times did bob log in successfully?",
+  "gold": {
+   "kind": "number",
+   "value": 29
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "successful_login",
+     "username": "bob"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev03",
+  "type": "counting",
+  "question": "How many sudo commands were run in total?",
+  "gold": {
+   "kind": "number",
+   "value": 110
+  },
+  "gold_calls": [
+   {
+    "tool": "count_events",
+    "args": {
+     "event_type": "sudo_command"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "count_events"
+   ],
+   [
+    "group_events"
+   ],
+   [
+    "search_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev04",
+  "type": "lookup",
+  "question": "Which IP address had the most failed logins on 2026-12-20?",
+  "gold": {
+   "kind": "entity",
+   "value": "192.0.2.77"
+  },
+  "gold_calls": [
+   {
+    "tool": "group_events",
+    "args": {
+     "event_type": "failed_login",
+     "group_by": "source_ip",
+     "start": "2026-12-20",
+     "end": "2026-12-20"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev05",
+  "type": "lookup",
+  "question": "Which account was created on 2026-12-14?",
+  "gold": {
+   "kind": "entity",
+   "value": "anna"
+  },
+  "gold_calls": [
+   {
+    "tool": "search_events",
+    "args": {
+     "event_type": "user_created",
+     "start": "2026-12-14",
+     "end": "2026-12-14"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_events"
+   ],
+   [
+    "group_events"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev06",
+  "type": "knowledge",
+  "question": "What is phishing in MITRE ATT&CK, and what is its ID?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1566",
+   "any_of": [
+    "T1566"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "phishing"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1566: sending fraudulent messages to get access to victim systems.",
+  "paraphrases": [],
+  "relevant": [
+   "T1566"
+  ],
+  "dev": true
+ },
+ {
+  "id": "dev07",
+  "type": "knowledge",
+  "question": "Which ATT&CK technique describes encrypting data to demand a ransom?",
+  "gold": {
+   "kind": "technique",
+   "value": "T1486",
+   "any_of": [
+    "T1486"
+   ]
+  },
+  "gold_calls": [
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "encrypt data ransom"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "T1486 Data Encrypted for Impact.",
+  "paraphrases": [],
+  "relevant": [
+   "T1486"
+  ],
+  "dev": true
+ },
+ {
+  "id": "dev08",
+  "type": "mixed",
+  "question": "Was there an attack on 2026-12-18? Which ATT&CK technique was it?",
+  "gold": {
+   "kind": "facts",
+   "all_of": [],
+   "any_of": [
+    "T1110.003",
+    "password spraying"
+   ],
+   "judge": false
+  },
+  "gold_calls": [
+   {
+    "tool": "detect_suspicious",
+    "args": {
+     "start": "2026-12-18",
+     "end": "2026-12-18"
+    }
+   },
+   {
+    "tool": "search_attack_kb",
+    "args": {
+     "query": "few password attempts against many accounts"
+    }
+   }
+  ],
+  "accept": [
+   [
+    "detect_suspicious",
+    "search_attack_kb"
+   ]
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev09",
+  "type": "unanswerable",
+  "question": "Which websites did the user carl visit on 2026-12-16?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ },
+ {
+  "id": "dev10",
+  "type": "unanswerable",
+  "question": "How many successful logins were there on 2026-11-30?",
+  "gold": {
+   "kind": "abstain",
+   "value": "CANNOT_ANSWER"
+  },
+  "gold_calls": [],
+  "accept": [
+   []
+  ],
+  "reference": "",
+  "paraphrases": [],
+  "relevant": [],
+  "dev": true
+ }
+]

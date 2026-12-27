@@ -1,0 +1,91 @@
+method,query,relevant,rank,top
+bm25,one common password tried against a long list of different user accounts,T1110.003,1,T1110.003
+bm25,hundreds of wrong passwords for the same account from one address,T1110.001,4,T1589.001
+bm25,trying leaked username and password pairs from another company's breach,T1110.004,1,T1110.004
+bm25,recovering plain text passwords from stolen hashes offline,T1110.002,3,T1556.002
+bm25,logging in with stolen but real employee credentials,T1078,68,T1649
+bm25,running commands as root by abusing the sudoers configuration,T1548.003,1,T1548.003
+bm25,making a new user on the machine to come back later,T1136.001,42,T1584.007
+bm25,putting an attacker's public key into a user's SSH configuration to keep access,T1098.004,2,T1563.001
+bm25,adding a user to a privileged group,T1098.007,24,T1037.001
+bm25,scheduling a malicious script to run every night on Linux,T1053.003,2,T1053.002
+bm25,hopping from one Linux server to another with a remote shell login,T1021.004,4,T1563.001
+bm25,reading the Linux file that stores password hashes,T1003.008,2,T1555.003
+bm25,downloading extra malware onto a hacked machine,T1105,25,T1091
+bm25,fake emails that trick employees into opening attachments,T1566.001,10,T1598.001
+bm25,exploiting a bug in an internet-facing web server,T1190,1,T1190
+bm25,encrypting a company's files and asking for money,T1486,3,T1566.003
+bm25,deleting shell command history to hide what was typed,T1070.003,1,T1070.003
+bm25,installing a malicious background service with systemd,T1543.002,1,T1543.002
+bm25,using bash scripts to execute commands,T1059.004,1,T1059.004
+bm25,scanning the network to find open ports and running services,T1046,2,T1595.002
+bm25,listing all user accounts on a system,T1087.001,1,T1087.001
+bm25,recording what the user types on the keyboard,T1056.001,17,T1690
+bm25,using a company's VPN from outside to get into the network,T1133,219,T1110.002
+bm25,flooding a service with traffic so that it goes offline,T1498,1,T1498.001
+bm25,using the victim's processors to mine cryptocurrency,T1496,3,T1547.012
+bm25,sending stolen data out through the command and control connection,T1041,2,T1011
+bm25,a program that hides its presence deep inside the operating system,T1014,2,T1210
+bm25,changing file permissions to get access to protected files,T1222,1,T1222
+bm25,searching files for passwords saved in plain text,T1552.001,2,T1556.002
+bm25,stealing private SSH keys from a home directory,T1552.004,2,T1098.004
+dense,one common password tried against a long list of different user accounts,T1110.003,1,T1110.003
+dense,hundreds of wrong passwords for the same account from one address,T1110.001,6,T1621
+dense,trying leaked username and password pairs from another company's breach,T1110.004,1,T1110.004
+dense,recovering plain text passwords from stolen hashes offline,T1110.002,2,T1550.002
+dense,logging in with stolen but real employee credentials,T1078,1,T1078
+dense,running commands as root by abusing the sudoers configuration,T1548.003,1,T1548.003
+dense,making a new user on the machine to come back later,T1136.001,3,T1547.007
+dense,putting an attacker's public key into a user's SSH configuration to keep access,T1098.004,1,T1098.004
+dense,adding a user to a privileged group,T1098.007,1,T1098.007
+dense,scheduling a malicious script to run every night on Linux,T1053.003,1,T1053
+dense,hopping from one Linux server to another with a remote shell login,T1021.004,1,T1021.004
+dense,reading the Linux file that stores password hashes,T1003.008,1,T1003.008
+dense,downloading extra malware onto a hacked machine,T1105,8,T1588.001
+dense,fake emails that trick employees into opening attachments,T1566.001,2,T1684.002
+dense,exploiting a bug in an internet-facing web server,T1190,1,T1190
+dense,encrypting a company's files and asking for money,T1486,1,T1486
+dense,deleting shell command history to hide what was typed,T1070.003,1,T1070.003
+dense,installing a malicious background service with systemd,T1543.002,1,T1543.002
+dense,using bash scripts to execute commands,T1059.004,1,T1059.004
+dense,scanning the network to find open ports and running services,T1046,5,T1595.001
+dense,listing all user accounts on a system,T1087.001,1,T1087.001
+dense,recording what the user types on the keyboard,T1056.001,1,T1056.001
+dense,using a company's VPN from outside to get into the network,T1133,1,T1133
+dense,flooding a service with traffic so that it goes offline,T1498,1,T1498.001
+dense,using the victim's processors to mine cryptocurrency,T1496,1,T1496.001
+dense,sending stolen data out through the command and control connection,T1041,1,T1041
+dense,a program that hides its presence deep inside the operating system,T1014,2,T1564.003
+dense,changing file permissions to get access to protected files,T1222,1,T1222
+dense,searching files for passwords saved in plain text,T1552.001,4,T1003.008
+dense,stealing private SSH keys from a home directory,T1552.004,3,T1098.004
+hybrid,one common password tried against a long list of different user accounts,T1110.003,1,T1110.003
+hybrid,hundreds of wrong passwords for the same account from one address,T1110.001,2,T1110.004
+hybrid,trying leaked username and password pairs from another company's breach,T1110.004,1,T1110.004
+hybrid,recovering plain text passwords from stolen hashes offline,T1110.002,1,T1110.002
+hybrid,logging in with stolen but real employee credentials,T1078,7,T1649
+hybrid,running commands as root by abusing the sudoers configuration,T1548.003,1,T1548.003
+hybrid,making a new user on the machine to come back later,T1136.001,5,T1578.002
+hybrid,putting an attacker's public key into a user's SSH configuration to keep access,T1098.004,1,T1098.004
+hybrid,adding a user to a privileged group,T1098.007,2,T1069.003
+hybrid,scheduling a malicious script to run every night on Linux,T1053.003,1,T1053
+hybrid,hopping from one Linux server to another with a remote shell login,T1021.004,2,T1563.001
+hybrid,reading the Linux file that stores password hashes,T1003.008,1,T1003.008
+hybrid,downloading extra malware onto a hacked machine,T1105,4,T1588.001
+hybrid,fake emails that trick employees into opening attachments,T1566.001,4,T1204.004
+hybrid,exploiting a bug in an internet-facing web server,T1190,1,T1190
+hybrid,encrypting a company's files and asking for money,T1486,1,T1486
+hybrid,deleting shell command history to hide what was typed,T1070.003,1,T1070.003
+hybrid,installing a malicious background service with systemd,T1543.002,1,T1543.002
+hybrid,using bash scripts to execute commands,T1059.004,1,T1059.004
+hybrid,scanning the network to find open ports and running services,T1046,2,T1595.002
+hybrid,listing all user accounts on a system,T1087.001,1,T1087.001
+hybrid,recording what the user types on the keyboard,T1056.001,4,T1125
+hybrid,using a company's VPN from outside to get into the network,T1133,14,T1056.003
+hybrid,flooding a service with traffic so that it goes offline,T1498,1,T1498.001
+hybrid,using the victim's processors to mine cryptocurrency,T1496,1,T1496.001
+hybrid,sending stolen data out through the command and control connection,T1041,1,T1041
+hybrid,a program that hides its presence deep inside the operating system,T1014,1,T1014
+hybrid,changing file permissions to get access to protected files,T1222,1,T1222
+hybrid,searching files for passwords saved in plain text,T1552.001,1,T1552.001
+hybrid,stealing private SSH keys from a home directory,T1552.004,2,T1098.004
